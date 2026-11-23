@@ -442,7 +442,7 @@ Obrigado a todo mundo que participou! Teve muita resposta boa, e vem mais ação
         <div class="z" style="margin-top:20px"><p class="eyebrow" style="color:#e2c48f;letter-spacing:.32em">Mio Express apresenta</p>
         <p style="font-size:120px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:22px">BLACK<br>FRIDAY</p></div>
         <div class="z" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
-          <span style="font-size:300px;font-weight:800;line-height:1.02;padding-bottom:.04em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span>
+          <span style="font-size:300px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span>
           <span style="font-size:120px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
         <p class="z" style="font-size:58px;font-weight:700;margin-top:6px;letter-spacing:.06em">OFF EM TUDO</p>
         <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</p>
