@@ -41,6 +41,7 @@ Leia antes de qualquer trabalho. Vale para o site e para o marketing.
 
 ## Marketing (Instagram)
 
+- **Padrão visual e calendário de dezembro (23/11):** https://claude.ai/artifact/4nCvaCaPubZPgWhzKyNsUG (Design System: README com regras e layouts, tokens, logos, exemplos e `calendario.md`). Dezembro aguardando aprovação do João.
 - **Plano completo:** https://claude.ai/artifact/UGP42GxHZJQssHrAYdgqJw. A fonte está em `marketing/plano/` (template.html + build.py).
 - **Públicos e ritmo:** síndicos e moradores, equilibrados. 2 posts por semana (decisão do João, para não encher o feed): terça 10h para síndico, quinta 18h para morador. Stories todos os dias.
 - **Pilares:** síndico 30%, dia a dia do morador 25%, produtos e parceiros 20%, marca e bastidores 15%, comunidade 10%.
