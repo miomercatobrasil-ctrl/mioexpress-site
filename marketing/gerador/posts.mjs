@@ -446,7 +446,7 @@ Obrigado a todo mundo que participou! Teve muita resposta boa, e vem mais ação
           <span style="font-size:300px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span>
           <span style="font-size:120px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
         <p class="z" style="font-size:58px;font-weight:700;margin-top:6px;letter-spacing:.06em">OFF EM TUDO</p>
-        <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:.9">Em compras acima de R$ ${BF_MIN}<br><span style="font-size:30px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</span></p>
+        <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:1"><span style="font-size:44px;font-weight:700;color:#e2c48f">em compras acima de R$ ${BF_MIN}</span><br><span style="font-size:30px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</span></p>
         <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
           <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
           <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">${BF_CUPOM}</p></div>
