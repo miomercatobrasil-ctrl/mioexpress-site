@@ -24,6 +24,7 @@ const VENCEDOR = process.env.VENCEDOR || "@vencedor";
 const FRASE = process.env.FRASE || "Trecho do comentário vencedor aqui.";
 const BF_PCT = process.env.BF_PCT || "10";
 const BF_CUPOM = process.env.BF_CUPOM || "MIOBLACK10";
+const BF_MIN = process.env.BF_MIN || "40"; // compra mínima para o cupom (decisão dos sócios, 26/11)
 const LOGO = f("public/brand/logo.svg");
 const LOGO_W = f("public/brand/logo-white.svg");
 
@@ -445,7 +446,7 @@ Obrigado a todo mundo que participou! Teve muita resposta boa, e vem mais ação
           <span style="font-size:300px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span>
           <span style="font-size:120px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
         <p class="z" style="font-size:58px;font-weight:700;margin-top:6px;letter-spacing:.06em">OFF EM TUDO</p>
-        <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</p>
+        <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:.9">Em compras acima de R$ ${BF_MIN}<br><span style="font-size:30px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</span></p>
         <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
           <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
           <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">${BF_CUPOM}</p></div>
@@ -453,9 +454,9 @@ Obrigado a todo mundo que participou! Teve muita resposta boa, e vem mais ação
     ],
     legenda: `🖤 BLACK FRIDAY NA MIO 🖤
 
-Nesta sexta, 27/11, é ${BF_PCT}% de desconto em TUDO na sua Mio. Bebidas, snacks, congelados, sorvetes, limpeza… tudo mesmo.
+Nesta sexta, 27/11, é ${BF_PCT}% de desconto em TUDO na sua Mio, em compras acima de R$ ${BF_MIN}. Bebidas, snacks, congelados, sorvetes, limpeza… vale pra cesta inteira.
 
-É só digitar o cupom ${BF_CUPOM} no totem na hora de pagar. Vale o dia inteiro, da meia-noite às 23h59.
+É só digitar o cupom ${BF_CUPOM} no totem na hora de pagar. Vale o dia inteiro, da meia-noite às 23h59. Aproveita pra abastecer a casa pro fim de semana! 🛒
 
 Sem fila, sem trânsito, sem estacionamento lotado: só descer de chinelo. 😉
 
