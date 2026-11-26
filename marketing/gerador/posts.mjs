@@ -442,10 +442,10 @@ Obrigado a todo mundo que participou! Teve muita resposta boa, e vem mais ação
         <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 52%, rgba(122,31,43,.5) 0%, rgba(59,13,20,.93) 55%, #120608 100%)"></div>
         <div class="z" style="margin-top:20px"><p class="eyebrow" style="color:#e2c48f;letter-spacing:.32em">Mio Express apresenta</p>
         <p style="font-size:120px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:22px">BLACK<br>FRIDAY</p></div>
-        <div class="z" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
+        <div class="z" id="pct" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
           <span style="font-size:300px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span>
           <span style="font-size:120px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
-        <p class="z" style="font-size:58px;font-weight:700;margin-top:6px;letter-spacing:.06em">OFF EM TUDO</p>
+        <p class="z" id="off" style="font-size:58px;font-weight:700;margin-top:-42px;letter-spacing:.04em;line-height:1;white-space:nowrap;display:inline-block;padding-left:.04em">OFF EM TUDO</p><script>document.fonts.ready.then(()=>{const t=document.getElementById("pct").getBoundingClientRect().width;const o=document.getElementById("off");const w=o.getBoundingClientRect().width;o.style.fontSize=(parseFloat(getComputedStyle(o).fontSize)*t/w)+"px"})</script>
         <p class="z" style="font-size:34px;font-weight:600;margin-top:18px;opacity:1"><span style="font-size:44px;font-weight:700;color:#e2c48f">em compras acima de R$ ${BF_MIN}</span><br><span style="font-size:30px;opacity:.85">Só nesta sexta, 27/11 · 24h na sua Mio</span></p>
         <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
           <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
