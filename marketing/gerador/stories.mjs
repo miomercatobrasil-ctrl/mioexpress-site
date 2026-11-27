@@ -55,6 +55,7 @@ const STORIES = [
   { id: "nov-19-gta", real: "gta:capa", pos: "50% 50%", topo: 120, h1: 92, eyebrow: "Noite de maratona?", titulo: "Objetivo:<br>reabastecer.", rodape: "Suprimentos 24h no térreo.<br>Desce e volta pro controle. 🎮" },
   { id: "nov-24-custo-zero", real: "loja4-frente", pos: "50% 45%", eyebrow: "Para síndicos", titulo: "Mercado 24h.<br>Custo zero.", rodape: "A Mio instala, abastece<br>e cuida de tudo.<br>Fale com a gente: link na bio." },
   { id: "nov-27-black-friday", bf: true },
+  { id: "nov-27-black-friday-tarde", bf: true, eyebrow: "Últimas horas!", ate: "Só até 23h59 de hoje" },
   { id: "nov-30-sindico", real: "loja4-frente", pos: "50% 62%", eyebrow: "30 de novembro", titulo: "Feliz Dia<br>do Síndico!", rodape: "Obrigado a quem cuida<br>de onde a gente mora. 💛" },
 ];
 
@@ -76,11 +77,11 @@ for (const s of STORIES.filter((x) => !process.argv[2] || x.id.startsWith(proces
     <div class="bg" style="background-image:url(${FOTO("loja3-letreiro")});background-position:50% 40%;opacity:.5"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(ellipse 95% 70% at 50% 50%, rgba(122,31,43,.5) 0%, rgba(59,13,20,.93) 57%, #120608 100%)"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:260px;z-index:2">
-      <p class="eyebrow" style="letter-spacing:.32em">É hoje!</p>
+      <p class="eyebrow" style="letter-spacing:.32em">${s.eyebrow || "É hoje!"}</p>
       <p style="font-size:150px;font-weight:800;line-height:1;margin-top:24px;letter-spacing:-.02em">BLACK<br>FRIDAY</p>
       <div id="pct" style="display:flex;align-items:flex-start;margin-top:50px"><span style="font-size:340px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">${BF_PCT}</span><span style="font-size:140px;font-weight:800;color:#e2c48f;margin-top:10px">%</span></div>
       <p id="off" style="font-size:66px;font-weight:700;margin-top:-48px;letter-spacing:.04em;line-height:1;white-space:nowrap;display:inline-block;padding-left:.04em">OFF EM TUDO</p><script>document.fonts.ready.then(()=>{const t=document.getElementById("pct").getBoundingClientRect().width;const o=document.getElementById("off");const w=o.getBoundingClientRect().width;o.style.fontSize=(parseFloat(getComputedStyle(o).fontSize)*t/w)+"px"})</script>
-      <p style="font-size:38px;font-weight:600;opacity:.85;margin-top:44px"><span style="font-size:52px;font-weight:700;color:#e2c48f;opacity:1;display:block">em compras acima de R$ ${BF_MIN}</span>Só hoje, até 23h59</p></div>
+      <p style="font-size:38px;font-weight:600;opacity:.85;margin-top:44px"><span style="font-size:52px;font-weight:700;color:#e2c48f;opacity:1;display:block">em compras acima de R$ ${BF_MIN}</span>${s.ate || "Só hoje, até 23h59"}</p></div>
     <div class="cupom"><p class="l">Cupom no totem</p><p class="c" style="font-size:96px">${BF_CUPOM}</p></div>
     <div class="logo"><img src="${LOGO_W}"></div></body>`);
   await page.goto("file://" + html);
