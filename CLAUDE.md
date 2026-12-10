@@ -41,6 +41,7 @@ Leia antes de qualquer trabalho. Vale para o site e para o marketing.
 
 ## Marketing (Instagram)
 
+- **Dezembro (agendado em 10/12, imagens em `public/ig/dez/`):** qui 10/12 18h picolé verão (+story 18h10); ter 15/12 10h Reels `public/video/sindicos.mp4` (+story); ter 22/12 10h "A Mio não fecha" (+story; story 23/12 10h últimos dias do cupom); ter 29/12 10h carrossel "Nosso 2026" (+story). A refazer no estilo criativo (João prefere GTA e Halloween, imagens do GPT com produto como personagem): qui 17/12 18h cupom de Natal **MIONATAL5** (5%, panetones, chocotones e bebidas, 18 a 25/12; os sócios acham 10% muito), qui 24/12 10h Feliz Natal, qui 31/12 10h virada. O depoimento fixado no feed cita nome de condomínio: refazer sem o nome.
 - **Padrão visual e calendário de dezembro (23/11):** https://claude.ai/artifact/4nCvaCaPubZPgWhzKyNsUG (Design System: README com regras e layouts, tokens, logos, exemplos e `calendario.md`). Dezembro aguardando aprovação do João.
 - **Plano completo:** https://claude.ai/artifact/UGP42GxHZJQssHrAYdgqJw. A fonte está em `marketing/plano/` (template.html + build.py).
 - **Públicos e ritmo:** síndicos e moradores, equilibrados. 2 posts por semana (decisão do João, para não encher o feed): terça 10h para síndico, quinta 18h para morador. Stories todos os dias.
