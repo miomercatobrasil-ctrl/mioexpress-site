@@ -23,9 +23,9 @@ const frente = `<div class="c" style="background:radial-gradient(ellipse 90% 60%
   <img src="${f("public/brand/logo-white.svg")}" style="height:96px;margin-top:auto">
 </div>`;
 const verso = `<div class="c" style="background:#f5eee4;color:#2b1d1a">
-  <p style="font-size:34px;font-weight:700;letter-spacing:.2em;color:#7a1f2b">PARA</p>
-  <div style="border-bottom:3px solid #b08d57;height:90px;margin-top:10px"></div>
-  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:110px">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
+  <p style="font-size:34px;font-weight:700;letter-spacing:.2em;color:#b08d57">BOAS FESTAS</p>
+  <p style="font-size:62px;font-weight:700;color:#7a1f2b;margin-top:24px">Querido(a) síndico(a),</p>
+  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:70px">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
   <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:44px">Que 2027 venha com muita saúde, tranquilidade e reuniões de condomínio curtas. 😄</p>
   <p style="font-size:52px;line-height:1.5;font-weight:700;margin-top:44px;color:#7a1f2b">Boas festas!</p>
   <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
