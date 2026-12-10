@@ -22,10 +22,11 @@ const ic = {
   pronto: '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 24l6 6 11-12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 const passos = [
-  ["cesta", "Escolha", "os produtos que quiser"],
-  ["codigo", "Passe o código", "de barras no leitor do totem"],
-  ["pagar", "Pague", "com Pix ou cartão"],
-  ["pronto", "Pronto!", "Sem app e sem cadastro"],
+  // [ícone, título, texto na vertical, texto na horizontal (sempre 2 linhas, para os 4 passos ficarem iguais)]
+  ["cesta", "Escolha", "os produtos que quiser", "os produtos<br>que quiser"],
+  ["codigo", "Escaneie", "o código de barras no totem", "o código de<br>barras no totem"],
+  ["pagar", "Pague", "com Pix ou cartão", "com Pix<br>ou cartão"],
+  ["pronto", "Pronto!", "Sem app e sem cadastro", "sem app e<br>sem cadastro"],
 ];
 const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:M;src:url("${f("marketing/gerador/montserrat.ttf")}");font-weight:100 900}
@@ -47,13 +48,13 @@ html,body{width:${W}cm;height:${H}cm;font-family:M,sans-serif;color:#2b1d1a}
 .ft small{display:block;font-weight:500;opacity:.7;font-size:.85em;margin-bottom:.2em}
 ${HOR ? `
 .p{padding:${B + 3.5}cm ${B + 5}cm ${B + 3}cm}
-.ft{margin-top:auto;padding-top:${U * 0.03}cm}
+.ft{margin-top:auto;padding-top:${U * 0.06}cm}
 .top{display:flex;align-items:center;justify-content:space-between;width:100%}
 .logo{width:${Wcm * 0.42}cm;margin:0}
 .tag{margin:0;text-align:right;font-size:${U * 0.032}cm;line-height:1.6}
-.cf{margin-top:${Hcm * 0.05}cm;padding:${U * 0.045}cm ${U * 0.05}cm ${U * 0.05}cm}
+.cf{margin-top:${Hcm * 0.045}cm;padding:${U * 0.04}cm ${U * 0.05}cm ${U * 0.045}cm}
 .cf h2{font-size:${U * 0.05}cm}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:${U * 0.04}cm;margin-top:${U * 0.04}cm;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:${U * 0.04}cm;margin-top:${U * 0.04}cm;align-items:start}
 .st{grid-template-columns:1fr;justify-items:center;align-items:start;text-align:center;margin:0;gap:${U * 0.025}cm}
 .n{width:${U * 0.15}cm;height:${U * 0.15}cm}
 .n b{font-size:${U * 0.035}cm}
@@ -64,7 +65,7 @@ ${HOR ? `
 ${HOR ? `<div class="top"><img class="logo" src="${f("public/brand/logo.svg")}"><p class="tag">Aberto 24h<br>no seu condomínio</p></div>` : `<img class="logo" src="${f("public/brand/logo.svg")}">
 <p class="tag">Aberto 24h no seu condomínio</p>`}
 <div class="cf"><h2>Como funciona</h2>
-${HOR ? '<div class="steps">' : ''}${passos.map(([i, t, d], k) => `<div class="st"><div class="n"><svg viewBox="0 0 48 48">${ic[i]}</svg><b>${k + 1}</b></div><p><strong>${t}</strong>${d}</p></div>`).join("")}${HOR ? '</div>' : ''}
+${HOR ? '<div class="steps">' : ''}${passos.map(([i, t, d, dh], k) => `<div class="st"><div class="n"><svg viewBox="0 0 48 48">${ic[i]}</svg><b>${k + 1}</b></div><p><strong>${t}</strong>${HOR ? dh : d}</p></div>`).join("")}${HOR ? '</div>' : ''}
 </div>
 <div class="ft"><div><small>Dúvidas ou sugestões</small>WhatsApp (12) 99739-7730</div><div style="text-align:right"><small>Siga a gente</small>@mioexpressbrasil</div></div>
 </div></body>`;
