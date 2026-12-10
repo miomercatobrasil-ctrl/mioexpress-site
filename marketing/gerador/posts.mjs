@@ -543,6 +543,140 @@ E aí, vai virar a noite em Vice City? 👇
 #GTA6 #GTAVI #ViceCity #gamer #maratona #mioexpress #condominio #saojosedoscampos #jacarei
 Beba com moderação. Venda proibida para menores de 18 anos.`,
   },
+  // dezembro de 2026
+  {
+    id: "17-calor-picole",
+    slides: () => [
+      `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("sorvete-3")});background-position:50% 60%"></div>
+        <div class="z"><p class="eyebrow" style="color:#e2c48f">O verão chegou</p>
+        <h1 class="mt1" style="font-size:92px">Calorão?<br><em>Desce ali.</em></h1></div>${rodape()}</div>`,
+    ],
+    legenda: `O verão chegou antes do calendário. ☀️
+
+Picolé Los Los gelado te esperando no térreo: pistache recheado, doce de leite, Ovomaltine, pudim… e outros sabores que somem rápido do freezer. 🍦
+
+Aberto 24h, sem fila, sem trânsito. Pix ou cartão no totem.
+
+Qual é o seu sabor? 👇
+
+#loslos #picole #verao #mioexpress #condominio #saojosedoscampos #jacarei`,
+  },
+  {
+    id: "18-natal-cupom",
+    // cupom de Natal (precisa existir no totem: 10%, de 18 a 25/12)
+    slides: () => [
+      `<div class="s" style="color:#fffdf9;background:#120709;align-items:center;text-align:center">
+        <div style="position:absolute;inset:0;background:url(${FOTO("loja3-prateleiras")}) 50% 45%/cover;opacity:.45"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 52%, rgba(122,31,43,.55) 0%, rgba(59,13,20,.94) 58%, #160609 100%)"></div>
+        <div class="z" style="margin-top:20px"><p class="eyebrow" style="color:#e2c48f;letter-spacing:.32em">✦ Natal na Mio ✦</p>
+        <p style="font-size:104px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:22px">Cupom<br>de Natal</p></div>
+        <div class="z" id="pct" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
+          <span style="font-size:280px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">10</span>
+          <span style="font-size:110px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
+        <p class="z" style="font-size:44px;font-weight:700;margin-top:-30px">em panetones, chocotones e bebidas</p>
+        <p class="z" style="font-size:32px;font-weight:600;margin-top:16px;opacity:.85">De 18 a 25/12 · 24h na sua Mio</p>
+        <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
+          <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
+          <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">MIONATAL10</p></div>
+        <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;z-index:2"><img src="${LOGO_W}" style="height:58px"></div></div>`,
+    ],
+    legenda: `🎄 NATAL NA MIO 🎄
+
+De 18 a 25/12, é 10% de desconto em panetones, chocotones e bebidas com o cupom MIONATAL10 no totem.
+
+Ceia, amigo secreto, visita de última hora… a Mio fica aberta 24h, inclusive no Natal. É só descer.
+
+Marca aqui quem sempre esquece o panetone 👇
+
+#natal #panetone #mioexpress #condominio #saojosedoscampos #jacarei
+Beba com moderação. Venda proibida para menores de 18 anos.`,
+  },
+  {
+    id: "19-nao-fecha",
+    slides: () => [
+      `<div class="s" style="color:#fffdf9"><div class="ft baixo" style="background-image:url(${FOTO("loja4-morador")});background-position:50% 40%"></div>
+        <div class="z mt-a" style="margin-bottom:110px"><p class="eyebrow" style="color:#e2c48f">Natal e Ano Novo</p>
+        <h1 class="mt1" style="font-size:96px">A Mio<br><em>não fecha.</em></h1>
+        <p class="lead mt1">Nem no feriado, nem na virada.<br>Aberta 24h, abastecida pras festas.</p></div>${rodape()}</div>`,
+    ],
+    legenda: `Fim de ano é assim: o mercado fecha mais cedo, a fila dobra e sempre falta alguma coisa. 🎄
+
+Na Mio, não. Ficamos abertos 24h no Natal e no Ano Novo, com a loja abastecida pras festas: refri, cerveja, panetone, gelados e o que mais faltar na ceia.
+
+Síndico: é mais um motivo pros moradores agradecerem a decisão de ter uma Mio no condomínio. 😉
+
+#natal #anonovo #mercado24h #mioexpress #condominio #saojosedoscampos #jacarei`,
+  },
+  {
+    id: "20-feliz-natal",
+    slides: () => [
+      `<div class="s" style="color:#fffdf9;align-items:center;text-align:center;background:radial-gradient(ellipse 90% 60% at 50% 40%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%)">
+        ${[[150,180,46,.9],[880,260,34,.7],[220,720,26,.6],[860,860,40,.8],[520,120,22,.6],[120,1040,30,.5],[930,1120,24,.5]].map(([x,y,sz,o])=>`<svg style="position:absolute;left:${x}px;top:${y}px;opacity:${o}" width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e2c48f"/></svg>`).join("")}
+        <p class="z" style="margin-top:300px;font-size:40px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
+        <p class="z" style="font-size:200px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:6px">Natal</p>
+        <div class="z" style="width:120px;height:3px;background:#e2c48f;margin:60px 0"></div>
+        <p class="z" style="font-size:42px;font-weight:500;line-height:1.45">Obrigado por deixar a Mio<br>fazer parte do seu dia a dia.</p>
+        <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;z-index:2"><img src="${LOGO_W}" style="height:64px"></div></div>`,
+    ],
+    legenda: `Feliz Natal! 🎄✨
+
+Obrigado a cada morador, síndico e parceiro que deixou a Mio fazer parte do dia a dia em 2026. Foram 21 condomínios, milhares de compras de madrugada e muito picolé.
+
+Que a ceia seja farta e sem ninguém precisar sair de casa pra comprar o que faltou. (Se faltar, a gente tá no térreo. 😉)
+
+Boas festas, da equipe Mio Express. 💛
+
+#feliznatal #natal #mioexpress #condominio #saojosedoscampos #jacarei`,
+  },
+  {
+    id: "21-nosso-2026",
+    slides: (n = 3) => [
+      `<div class="s" style="color:#fffdf9"><div class="ft baixo" style="background-image:url(${FOTO("loja3-frente-b")});background-position:50% 50%"></div>
+        <div class="z mt-a" style="margin-bottom:110px"><p class="eyebrow" style="color:#e2c48f">Retrospectiva</p>
+        <h1 class="mt1" style="font-size:100px">Nosso<br><em>2026.</em></h1>
+        <p class="arraste mt2">Arraste →</p></div>${rodape()}</div>`,
+      `<div class="s bege">${tag(2, n)}<p class="eyebrow" style="color:#7a1f2b">Em números</p>
+        <div style="display:grid;gap:56px;margin-top:90px">
+          <div><div class="num">21</div><p class="lead">condomínios com uma Mio</p></div>
+          <div><div class="num">+1.800</div><p class="lead">apartamentos atendidos</p></div>
+          <div><div class="num">+5.000</div><p class="lead">moradores com mercado no térreo</p></div>
+        </div>${rodape(false)}</div>`,
+      `<div class="s vinho">${tag(3, n)}<p class="eyebrow">Pra 2027</p><h2 class="mt1">Mais condomínios, <em>mais novidades</em> na prateleira.</h2>
+        <ul class="lista mt3">
+          <li><span class="check">✓</span><div>Novos condomínios em SJC e Jacareí<small>Seu prédio pode ser o próximo</small></div></li>
+          <li><span class="check">✓</span><div>Mix ajustado ao que vocês pedem<small>Fala com a gente no direct</small></div></li>
+          <li><span class="check">✓</span><div>Continuamos sem franquia<small>Equipe própria e preço mais justo</small></div></li>
+        </ul>${rodape()}</div>`,
+    ],
+    legenda: `Nosso 2026 em números. 💛
+
+21 condomínios, mais de 1.800 apartamentos e mais de 5.000 moradores com um mercado aberto 24h no térreo.
+
+Obrigado a cada síndico que confiou na gente e a cada morador que desceu de chinelo pra buscar o que faltava.
+
+Em 2027 tem mais: novos condomínios em São José dos Campos e Jacareí e um mix cada vez mais do jeito de vocês.
+
+Síndico, quer uma Mio no seu condomínio? Link na bio. 👆
+
+#retrospectiva2026 #mioexpress #condominio #sindico #saojosedoscampos #jacarei`,
+  },
+  {
+    id: "22-virada",
+    slides: () => [
+      `<div class="s" style="color:#fffdf9"><div class="ft" style="background-image:url(${FOTO("loja3-geladeiras")});background-position:50% 50%"></div>
+        <div class="z"><p class="eyebrow">31 de dezembro</p>
+        <h1 class="mt1" style="font-size:96px">Faltou refri<br>pra virada?<br><em>Desce ali.</em></h1></div>
+        <div class="z mt-a" style="margin-bottom:110px"><p class="lead" style="text-shadow:0 2px 16px rgba(30,6,10,.8)">A Mio não fecha nem na virada.<br>Feliz 2027! 🥂</p></div>${rodape()}</div>`,
+    ],
+    legenda: `Faltou refri, faltou cerveja, faltou aquela Coca gelada pra brindar? 🥂
+
+A Mio fica aberta 24h, inclusive na virada. É só descer e voltar antes da contagem regressiva.
+
+Feliz 2027 pra todo mundo! Que o ano novo venha leve, gelado e com geladeira sempre cheia. 💛
+
+#anonovo #reveillon #mioexpress #condominio #saojosedoscampos #jacarei
+Beba com moderação. Venda proibida para menores de 18 anos.`,
+  },
 ];
 
 const only = process.argv[2];

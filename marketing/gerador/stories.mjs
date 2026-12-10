@@ -57,6 +57,15 @@ const STORIES = [
   { id: "nov-27-black-friday", bf: true },
   { id: "nov-27-black-friday-tarde", bf: true, eyebrow: "Últimas horas!", ate: "Só até 23h59 de hoje" },
   { id: "nov-30-sindico", real: "loja4-frente", pos: "50% 62%", eyebrow: "30 de novembro", titulo: "Feliz Dia<br>do Síndico!", rodape: "Obrigado a quem cuida<br>de onde a gente mora. 💛" },
+  // dezembro de 2026
+  { id: "dez-10-calor", real: "life:sorvete-3", pos: "50% 55%", eyebrow: "O verão chegou", titulo: "Picolé gelado<br>no térreo.", rodape: "Los Los 24h na sua Mio. 🍦" },
+  { id: "dez-15-sindicos", real: "loja3-totem", pos: "50% 40%", eyebrow: "Reels novo", titulo: "Síndicos contam<br>como é ter a Mio.", rodape: "Assiste lá no nosso perfil. 🎬" },
+  { id: "dez-17-natal", real: "loja3-prateleiras", pos: "50% 45%", eyebrow: "Natal na Mio", titulo: "10% em panetone<br>e bebidas.", rodape: "Cupom <b>MIONATAL10</b> no totem<br>de 18 a 25/12. 🎄<br><small>Beba com moderação. Proibido para menores de 18 anos.</small>" },
+  { id: "dez-23-natal-fim", real: "loja3-prateleiras", pos: "50% 55%", eyebrow: "Últimos dias", titulo: "Cupom de Natal<br>até dia 25.", rodape: "<b>MIONATAL10</b>: 10% em panetone,<br>chocotone e bebidas. 🎄" },
+  { id: "dez-22-nao-fecha", real: "loja4-morador", pos: "50% 40%", eyebrow: "Natal e Ano Novo", titulo: "A Mio<br>não fecha.", rodape: "Aberta 24h, abastecida<br>pras festas. 🎄" },
+  { id: "dez-24-natal", real: "loja3-letreiro", pos: "50% 40%", eyebrow: "24 de dezembro", titulo: "Feliz Natal!", rodape: "Faltou algo pra ceia?<br>A gente tá no térreo. 💛" },
+  { id: "dez-29-2026", real: "loja3-frente-b", pos: "50% 50%", eyebrow: "Retrospectiva", titulo: "Nosso 2026<br>em números.", rodape: "21 condomínios e +5.000 moradores.<br>Obrigado! Post novo no perfil. 💛" },
+  { id: "dez-31-virada", real: "loja3-geladeiras", pos: "50% 50%", eyebrow: "31 de dezembro", titulo: "Faltou refri<br>pra virada?", rodape: "Desce ali: a Mio não fecha.<br>Feliz 2027! 🥂" },
 ];
 
 mkdirSync(OUT, { recursive: true });
