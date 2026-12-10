@@ -15,22 +15,26 @@ const CSS = `@font-face{font-family:M;src:url("${f("marketing/gerador/montserrat
 .c{position:relative;width:${W}px;height:${H}px;padding:150px 120px;display:flex;flex-direction:column}`;
 const estrela = (x, y, s, o = 1) => `<svg style="position:absolute;left:${x}px;top:${y}px;opacity:${o}" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e2c48f"/></svg>`;
 const frente = `<div class="c" style="background:radial-gradient(ellipse 90% 60% at 50% 38%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%);color:#fffdf9;align-items:center;text-align:center">
-  ${estrela(170, 230, 46, .9)}${estrela(960, 330, 34, .7)}${estrela(170, 1240, 26, .6)}${estrela(980, 1180, 40, .8)}${estrela(560, 150, 22, .6)}
+  <div style="position:absolute;inset:60px;border:3px solid rgba(226,196,143,.75);border-radius:28px;pointer-events:none"></div>${estrela(170, 230, 46, .9)}${estrela(960, 330, 34, .7)}${estrela(170, 1240, 26, .6)}${estrela(980, 1180, 40, .8)}${estrela(560, 150, 22, .6)}
   <p style="margin-top:260px;font-size:62px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
   <p style="font-size:250px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:10px">Natal</p>
   <div style="width:120px;height:3px;background:#e2c48f;margin:70px 0"></div>
-  <p style="font-size:58px;font-weight:500;line-height:1.4;max-width:940px">Obrigado por cuidar,<br>todos os dias, do lugar<br>onde tanta gente mora.</p>
-  <img src="${f("public/brand/logo-white.svg")}" style="height:96px;margin-top:auto">
+  <p style="font-size:56px;font-weight:500;line-height:1.4;max-width:940px">Obrigado por cuidar,<br>todos os dias, do lugar<br>que tanta gente<br>chama de lar.</p>
+  <img src="${f("public/brand/logo-white.svg")}" style="height:96px;margin-top:auto;margin-bottom:40px">
 </div>`;
-const verso = `<div class="c" style="background:#f5eee4;color:#2b1d1a">
-  <p style="font-size:34px;font-weight:700;letter-spacing:.2em;color:#7a1f2b">PARA</p>
-  <div style="border-bottom:3px solid #b08d57;height:90px;margin-top:10px"></div>
-  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:110px">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
-  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:44px">Que 2027 venha com muita saúde, tranquilidade e reuniões de condomínio curtas. 😄</p>
-  <p style="font-size:52px;line-height:1.5;font-weight:700;margin-top:44px;color:#7a1f2b">Boas festas!</p>
-  <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
-    <p style="font-size:40px;font-weight:600">Equipe Mio Express</p>
-    <img src="${f("public/brand/logo.svg")}" style="height:80px">
+const verso = `<div class="c" style="background:#f7f1e8;color:#2b1d1a;padding:170px 150px 160px">
+  <div style="position:absolute;inset:60px;border:3px solid #c9a86c;border-radius:28px;pointer-events:none"></div>
+  <div style="display:flex;align-items:flex-end;gap:28px"><p style="font-size:38px;font-weight:700;letter-spacing:.2em;color:#7a1f2b">PARA</p><div style="flex:1;border-bottom:3px solid #c9a86c;margin-bottom:10px"></div></div>
+  <p style="font-size:52px;line-height:1.45;font-weight:500;margin-top:110px;color:#3b1d1a">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
+  <p style="font-size:52px;line-height:1.45;font-weight:500;margin-top:44px;color:#3b1d1a">Que 2027 venha com muita saúde, tranquilidade e muitos bons momentos em comunidade.</p>
+  <p style="font-size:66px;line-height:1.3;font-weight:800;margin-top:56px;color:#7a1f2b">Boas festas!</p>
+  <div style="display:flex;align-items:center;gap:30px;margin-top:70px"><span style="flex:1;height:3px;background:#c9a86c"></span>
+    <svg width="64" height="76" viewBox="0 0 32 38"><path d="M16 2l6 9h-3.5l6 9h-3.5l7 10H4l7-10H7.5l6-9H10z" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 30v6" stroke="#b08d57" stroke-width="1.6"/></svg>
+    <span style="flex:1;height:3px;background:#c9a86c"></span></div>
+  <div style="margin-top:auto;display:flex;align-items:center;justify-content:center;gap:44px">
+    <p style="font-size:42px;font-weight:700;color:#7a1f2b">Equipe Mio Express</p>
+    <span style="width:3px;height:90px;background:#c9a86c"></span>
+    <img src="${f("public/brand/logo.svg")}" style="height:84px">
   </div>
 </div>`;
 const browser = await chromium.launch();
