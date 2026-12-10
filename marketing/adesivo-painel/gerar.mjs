@@ -1,6 +1,7 @@
 // Adesivo padrão para o painel dos armários antigos: 1 logo Mio Express grande + "Como funciona".
 // Uso: node marketing/adesivo-painel/gerar.mjs [largura_cm] [altura_cm]  (padrão 60×90 cm)
-// Sai: adesivo-painel.pdf (vetor, para a gráfica, com 3 mm de sangria) e adesivo-painel.png (prévia)
+// Largura maior que altura gera a versão horizontal (passos lado a lado).
+// Sai: adesivo-painel-<vertical|horizontal>-<L>x<A>.pdf (vetor, para a gráfica, com 3 mm de sangria) e .png (prévia)
 import { createRequire } from "module";
 import { writeFileSync } from "fs";
 import { dirname, join } from "path";
@@ -12,6 +13,8 @@ const ROOT = join(HERE, "..", "..");
 const f = (p) => "file://" + join(ROOT, p);
 const Wcm = +(process.argv[2] || 60), Hcm = +(process.argv[3] || 90), B = 0.3; // sangria em cm
 const W = Wcm + 2 * B, H = Hcm + 2 * B;
+const HOR = Wcm > Hcm, U = Math.min(Wcm, Hcm); // U: medida de referência para fontes
+const NOME = `adesivo-painel-${HOR ? "horizontal" : "vertical"}-${Wcm}x${Hcm}`;
 const ic = {
   cesta: '<path d="M6 18h36l-4 20H10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 18l7-10M33 18l-7-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 25v7M24 25v7M30 25v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   codigo: '<path d="M8 12v24M13 12v24M17 12v24M23 12v24M27 12v24M33 12v24M36 12v24M40 12v24" stroke="currentColor" stroke-width="2.6"/><path d="M4 24h40" stroke="#c0392b" stroke-width="2" opacity=".8"/>',
@@ -42,11 +45,26 @@ html,body{width:${W}cm;height:${H}cm;font-family:M,sans-serif;color:#2b1d1a}
 .st p strong{display:block;font-size:${Wcm * 0.045}cm;opacity:1;margin-bottom:.1em}
 .ft{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:${Wcm * 0.028}cm;font-weight:600}
 .ft small{display:block;font-weight:500;opacity:.7;font-size:.85em;margin-bottom:.2em}
+${HOR ? `
+.p{padding:${B + 3.5}cm ${B + 5}cm ${B + 3}cm}
+.ft{margin-top:auto;padding-top:${U * 0.03}cm}
+.top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{width:${Wcm * 0.42}cm;margin:0}
+.tag{margin:0;text-align:right;font-size:${U * 0.032}cm;line-height:1.6}
+.cf{margin-top:${Hcm * 0.05}cm;padding:${U * 0.045}cm ${U * 0.05}cm ${U * 0.05}cm}
+.cf h2{font-size:${U * 0.05}cm}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:${U * 0.04}cm;margin-top:${U * 0.04}cm;align-items:start}
+.st{grid-template-columns:1fr;justify-items:center;align-items:start;text-align:center;margin:0;gap:${U * 0.025}cm}
+.n{width:${U * 0.15}cm;height:${U * 0.15}cm}
+.n b{font-size:${U * 0.035}cm}
+.st p{font-size:${U * 0.032}cm}
+.st p strong{font-size:${U * 0.042}cm;white-space:nowrap}
+.ft{font-size:${U * 0.03}cm}` : ""}
 </style><body><div class="p">
-<img class="logo" src="${f("public/brand/logo.svg")}">
-<p class="tag">Aberto 24h no seu condomínio</p>
+${HOR ? `<div class="top"><img class="logo" src="${f("public/brand/logo.svg")}"><p class="tag">Aberto 24h<br>no seu condomínio</p></div>` : `<img class="logo" src="${f("public/brand/logo.svg")}">
+<p class="tag">Aberto 24h no seu condomínio</p>`}
 <div class="cf"><h2>Como funciona</h2>
-${passos.map(([i, t, d], k) => `<div class="st"><div class="n"><svg viewBox="0 0 48 48">${ic[i]}</svg><b>${k + 1}</b></div><p><strong>${t}</strong>${d}</p></div>`).join("")}
+${HOR ? '<div class="steps">' : ''}${passos.map(([i, t, d], k) => `<div class="st"><div class="n"><svg viewBox="0 0 48 48">${ic[i]}</svg><b>${k + 1}</b></div><p><strong>${t}</strong>${d}</p></div>`).join("")}${HOR ? '</div>' : ''}
 </div>
 <div class="ft"><div><small>Dúvidas ou sugestões</small>WhatsApp (12) 99739-7730</div><div style="text-align:right"><small>Siga a gente</small>@mioexpressbrasil</div></div>
 </div></body>`;
@@ -57,6 +75,6 @@ const page = await browser.newPage({ viewport: { width: Math.round(W * 37.8), he
 await page.goto("file://" + tmp);
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(300);
-await page.pdf({ path: join(HERE, "adesivo-painel.pdf"), width: `${W}cm`, height: `${H}cm`, printBackground: true });
-await page.screenshot({ path: join(HERE, "adesivo-painel.png") });
+await page.pdf({ path: join(HERE, NOME + ".pdf"), width: `${W}cm`, height: `${H}cm`, printBackground: true });
+await page.screenshot({ path: join(HERE, NOME + ".png") });
 await browser.close();
