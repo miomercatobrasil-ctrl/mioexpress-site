@@ -77,6 +77,14 @@ Leia antes de qualquer trabalho. Vale para o site e para o marketing.
   - Diferenciais da Mio: empresa local, sem app, marcas parceiras e a experiência 3D (mioexpress.com.br/experiencia).
 - **Metricool (conector, conta id 7664969, fuso America/Sao_Paulo):** serve para analisar o Instagram e agendar. Fluxo combinado em 26/10: eu mostro as artes aqui na conversa; quando o João aprova na conversa, eu agendo direto como agendado (`draft: false`), sem rascunho. Sem aprovação, nada é publicado.
 
+## Reunião mensal dos sócios e padronização (10/12)
+
+- **Apresentação mensal:** o João apresenta no Google Slides um .pptx do Drive (pasta "Fechamento 2026"). Os slides dele ficam no fim: status das entregas, telas de mídia, cesta de Natal, diagnóstico das lojas, plano e adesivo. O conector do Drive não edita .pptx nem .xlsx: eu gero o arquivo e o João sobe em "Gerenciar versões" (mantém o link). Fonte dos slides: script python-pptx no scratchpad (não versionado, porque tem nomes de condomínios e números internos).
+- **Metas do João (planilha "Pendências", .xlsx no Drive):** automatizar arte, diagnóstico de layouts, calendário e impressora concluídos; execução da padronização, telas na Mio (decisão dos sócios: tela da empresa de mídia R$ 2.500 com box, 30 dias, ou Business TV + box ~R$ 1.800; mensalidade R$ 150/tela fechando em 2026) e telas nos condomínios em andamento.
+- **Padrão da loja física:** armário com 1 logo Mio Express grande + "Como funciona"; geladeiras e freezers envelopados em bordô com logo; nada do logo antigo Mio Mercato. Armário novo (LED, logo no topo) é o modelo. Diagnóstico das 21 lojas feito (nomes só na apresentação, nunca no repositório).
+- **Adesivo do painel:** `node marketing/adesivo-painel/gerar.mjs <L> <A>` (cm; largura maior gera a versão horizontal). PDF vetorial com sangria para a gráfica. Falta medir os painéis.
+- **Cesta de Natal dos síndicos:** produtos da Mio na sacola térmica bordô (padrão; prédios maiores ganham vinho, panettone e chocotone). Cartão 10×15 em `marketing/natal/` (`node marketing/natal/cartao.mjs`), nome do síndico escrito à mão, laço e pinheiro do GPT em `assets/source/natal/`. Entrega de 14 a 19/12.
+
 ## Projetos 3D exclusivos (vendas)
 
 - Ideia do João (27/10): link 3D privado com o mercado projetado para um condomínio específico, usando a mesma experiência do site (o .glb vem de `NEXT_PUBLIC_SCENE_GLB`/`GLB_URL` em `src/scene/Experience.tsx`).
