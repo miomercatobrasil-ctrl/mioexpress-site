@@ -563,7 +563,7 @@ Qual é o seu sabor? 👇
   },
   {
     id: "18-natal-cupom",
-    // cupom de Natal (precisa existir no totem: 10%, de 18 a 25/12)
+    // cupom de Natal (precisa existir no totem: 5%, de 18 a 25/12)
     slides: () => [
       `<div class="s" style="color:#fffdf9;background:#120709;align-items:center;text-align:center">
         <div style="position:absolute;inset:0;background:url(${FOTO("loja3-prateleiras")}) 50% 45%/cover;opacity:.45"></div>
@@ -571,18 +571,18 @@ Qual é o seu sabor? 👇
         <div class="z" style="margin-top:20px"><p class="eyebrow" style="color:#e2c48f;letter-spacing:.32em">✦ Natal na Mio ✦</p>
         <p style="font-size:104px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:22px">Cupom<br>de Natal</p></div>
         <div class="z" id="pct" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
-          <span style="font-size:280px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">10</span>
+          <span style="font-size:280px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">5</span>
           <span style="font-size:110px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
         <p class="z" style="font-size:44px;font-weight:700;margin-top:-30px">em panetones, chocotones e bebidas</p>
         <p class="z" style="font-size:32px;font-weight:600;margin-top:16px;opacity:.85">De 18 a 25/12 · 24h na sua Mio</p>
         <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
           <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
-          <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">MIONATAL10</p></div>
+          <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">MIONATAL5</p></div>
         <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;z-index:2"><img src="${LOGO_W}" style="height:58px"></div></div>`,
     ],
     legenda: `🎄 NATAL NA MIO 🎄
 
-De 18 a 25/12, é 10% de desconto em panetones, chocotones e bebidas com o cupom MIONATAL10 no totem.
+De 18 a 25/12, é 5% de desconto em panetones, chocotones e bebidas com o cupom MIONATAL5 no totem.
 
 Ceia, amigo secreto, visita de última hora… a Mio fica aberta 24h, inclusive no Natal. É só descer.
 
