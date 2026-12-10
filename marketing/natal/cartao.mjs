@@ -15,7 +15,9 @@ const CSS = `@font-face{font-family:M;src:url("${f("marketing/gerador/montserrat
 .c{position:relative;width:${W}px;height:${H}px;padding:150px 120px;display:flex;flex-direction:column}`;
 const estrela = (x, y, s, o = 1) => `<svg style="position:absolute;left:${x}px;top:${y}px;opacity:${o}" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e2c48f"/></svg>`;
 const frente = `<div class="c" style="background:radial-gradient(ellipse 90% 60% at 50% 38%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%);color:#fffdf9;align-items:center;text-align:center">
-  <div style="position:absolute;inset:60px;border:3px solid rgba(226,196,143,.75);border-radius:28px;pointer-events:none"></div>${estrela(170, 230, 46, .9)}${estrela(960, 330, 34, .7)}${estrela(170, 1240, 26, .6)}${estrela(980, 1180, 40, .8)}${estrela(560, 150, 22, .6)}
+  <div style="position:absolute;inset:60px;border:3px solid rgba(226,196,143,.75);border-radius:28px;pointer-events:none"></div>${estrela(200, 300, 46, .9)}${estrela(150, 400, 26, .7)}${estrela(900, 1360, 26, .6)}${estrela(960, 1250, 40, .8)}
+  <img src="${f("assets/source/natal/laco.png")}" style="position:absolute;right:-40px;top:-40px;width:640px">
+  <img src="${f("assets/source/natal/pinheiro.png")}" style="position:absolute;left:-30px;bottom:-30px;width:560px">
   <p style="margin-top:260px;font-size:62px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
   <p style="font-size:250px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:10px">Natal</p>
   <div style="width:120px;height:3px;background:#e2c48f;margin:70px 0"></div>
