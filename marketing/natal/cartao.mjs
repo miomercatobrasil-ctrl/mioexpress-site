@@ -15,21 +15,21 @@ const CSS = `@font-face{font-family:M;src:url("${f("marketing/gerador/montserrat
 .c{position:relative;width:${W}px;height:${H}px;padding:150px 120px;display:flex;flex-direction:column}`;
 const estrela = (x, y, s, o = 1) => `<svg style="position:absolute;left:${x}px;top:${y}px;opacity:${o}" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e2c48f"/></svg>`;
 const frente = `<div class="c" style="background:radial-gradient(ellipse 90% 60% at 50% 38%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%);color:#fffdf9;align-items:center;text-align:center">
-  ${estrela(170, 230, 46, .9)}${estrela(960, 330, 34, .7)}${estrela(250, 760, 26, .6)}${estrela(900, 900, 40, .8)}${estrela(560, 150, 22, .6)}
-  <p style="margin-top:320px;font-size:46px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
-  <p style="font-size:190px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:10px">Natal</p>
+  ${estrela(170, 230, 46, .9)}${estrela(960, 330, 34, .7)}${estrela(170, 1240, 26, .6)}${estrela(980, 1180, 40, .8)}${estrela(560, 150, 22, .6)}
+  <p style="margin-top:260px;font-size:62px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
+  <p style="font-size:250px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:10px">Natal</p>
   <div style="width:120px;height:3px;background:#e2c48f;margin:70px 0"></div>
-  <p style="font-size:44px;font-weight:500;line-height:1.45;max-width:820px">Obrigado por cuidar,<br>todos os dias, do lugar<br>onde tanta gente mora.</p>
+  <p style="font-size:58px;font-weight:500;line-height:1.4;max-width:940px">Obrigado por cuidar,<br>todos os dias, do lugar<br>onde tanta gente mora.</p>
   <img src="${f("public/brand/logo-white.svg")}" style="height:96px;margin-top:auto">
 </div>`;
 const verso = `<div class="c" style="background:#f5eee4;color:#2b1d1a">
   <p style="font-size:34px;font-weight:700;letter-spacing:.2em;color:#7a1f2b">PARA</p>
   <div style="border-bottom:3px solid #b08d57;height:90px;margin-top:10px"></div>
-  <p style="font-size:44px;line-height:1.5;font-weight:500;margin-top:110px">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
-  <p style="font-size:44px;line-height:1.5;font-weight:500;margin-top:44px">Que 2027 venha com muita saúde, tranquilidade e reuniões de condomínio curtas. 😄</p>
-  <p style="font-size:44px;line-height:1.5;font-weight:700;margin-top:44px;color:#7a1f2b">Boas festas!</p>
+  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:110px">Neste fim de ano, queremos agradecer pela parceria e pela confiança em ter a Mio no seu condomínio.</p>
+  <p style="font-size:50px;line-height:1.5;font-weight:500;margin-top:44px">Que 2027 venha com muita saúde, tranquilidade e reuniões de condomínio curtas. 😄</p>
+  <p style="font-size:52px;line-height:1.5;font-weight:700;margin-top:44px;color:#7a1f2b">Boas festas!</p>
   <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
-    <div><p style="font-size:34px;font-weight:600">Equipe Mio Express</p><p style="font-size:30px;font-weight:500;opacity:.7;margin-top:8px">WhatsApp (12) 99739-7730</p></div>
+    <p style="font-size:40px;font-weight:600">Equipe Mio Express</p>
     <img src="${f("public/brand/logo.svg")}" style="height:80px">
   </div>
 </div>`;
