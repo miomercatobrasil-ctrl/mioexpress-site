@@ -565,20 +565,11 @@ Qual é o seu sabor? 👇
     id: "18-natal-cupom",
     // cupom de Natal (precisa existir no totem: 5%, de 18 a 25/12)
     slides: () => [
-      `<div class="s" style="color:#fffdf9;background:#120709;align-items:center;text-align:center">
-        <div style="position:absolute;inset:0;background:url(${FOTO("loja3-prateleiras")}) 50% 45%/cover;opacity:.45"></div>
-        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 52%, rgba(122,31,43,.55) 0%, rgba(59,13,20,.94) 58%, #160609 100%)"></div>
-        <div class="z" style="margin-top:20px"><p class="eyebrow" style="color:#e2c48f;letter-spacing:.32em">✦ Natal na Mio ✦</p>
-        <p style="font-size:104px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-top:22px">Cupom<br>de Natal</p></div>
-        <div class="z" id="pct" style="margin-top:46px;display:flex;align-items:flex-start;gap:6px;color:#e2c48f">
-          <span style="font-size:280px;font-weight:800;line-height:1.02;padding:0 .1em .04em .02em;margin-right:-.08em;letter-spacing:-.06em;background:linear-gradient(180deg,#f3dcaa 0%,#b08d57 60%,#8a6a3a 100%);-webkit-background-clip:text;color:transparent">5</span>
-          <span style="font-size:110px;font-weight:800;line-height:1;margin-top:10px">%</span></div>
-        <p class="z" style="font-size:44px;font-weight:700;margin-top:-30px">em panetones, chocotones e bebidas</p>
-        <p class="z" style="font-size:32px;font-weight:600;margin-top:16px;opacity:.85">De 18 a 25/12 · 24h na sua Mio</p>
-        <div class="z" style="margin-top:40px;border:2px dashed #e2c48f;border-radius:28px;padding:22px 52px">
-          <p style="font-size:22px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e2c48f">Cupom no totem</p>
-          <p style="font-size:64px;font-weight:800;letter-spacing:.06em;margin-top:4px">MIONATAL5</p></div>
-        <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;z-index:2"><img src="${LOGO_W}" style="height:58px"></div></div>`,
+      `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("natal-produtos")});background-position:50% 70%"></div>
+        <div class="z"><p class="eyebrow" style="color:#e2c48f">Natal na Mio</p>
+        <h1 class="mt1" style="font-size:86px">Até os produtos<br><em>entraram no clima.</em></h1>
+        <p class="lead mt1" style="font-size:34px;text-shadow:0 2px 16px rgba(30,6,10,.9)">Cupom <b style="color:#e2c48f">MIONATAL5</b> no totem: 5% em panetones,<br>chocotones e bebidas, de 18 a 25/12.</p></div>
+        ${rodape()}</div>`,
     ],
     legenda: `🎄 NATAL NA MIO 🎄
 
@@ -610,13 +601,9 @@ Síndico: é mais um motivo pros moradores agradecerem a decisão de ter uma Mio
   {
     id: "20-feliz-natal",
     slides: () => [
-      `<div class="s" style="color:#fffdf9;align-items:center;text-align:center;background:radial-gradient(ellipse 90% 60% at 50% 40%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%)">
-        ${[[150,180,46,.9],[880,260,34,.7],[220,720,26,.6],[860,860,40,.8],[520,120,22,.6],[120,1040,30,.5],[930,1120,24,.5]].map(([x,y,sz,o])=>`<svg style="position:absolute;left:${x}px;top:${y}px;opacity:${o}" width="${sz}" height="${sz}" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#e2c48f"/></svg>`).join("")}
-        <p class="z" style="margin-top:300px;font-size:40px;font-weight:700;letter-spacing:.3em;color:#e2c48f">FELIZ</p>
-        <p class="z" style="font-size:200px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:6px">Natal</p>
-        <div class="z" style="width:120px;height:3px;background:#e2c48f;margin:60px 0"></div>
-        <p class="z" style="font-size:42px;font-weight:500;line-height:1.45">Obrigado por deixar a Mio<br>fazer parte do seu dia a dia.</p>
-        <div style="position:absolute;left:0;right:0;bottom:64px;display:flex;justify-content:center;z-index:2"><img src="${LOGO_W}" style="height:64px"></div></div>`,
+      `<div class="s" style="color:#fffdf9;background:#2a0820"><div class="ft life" style="background-image:url(${LIFE("natal-casal")});background-position:50% 60%"></div>
+        <div class="z"><p class="eyebrow" style="color:#e2c48f">24 de dezembro</p>
+        <h1 class="mt1" style="font-size:96px">Feliz<br><em>Natal!</em></h1></div>${rodape()}</div>`,
     ],
     legenda: `Feliz Natal! 🎄✨
 
@@ -663,10 +650,11 @@ Síndico, quer uma Mio no seu condomínio? Link na bio. 👆
   {
     id: "22-virada",
     slides: () => [
-      `<div class="s" style="color:#fffdf9"><div class="ft" style="background-image:url(${FOTO("loja3-geladeiras")});background-position:50% 50%"></div>
-        <div class="z"><p class="eyebrow">31 de dezembro</p>
-        <h1 class="mt1" style="font-size:96px">Faltou refri<br>pra virada?<br><em>Desce ali.</em></h1></div>
-        <div class="z mt-a" style="margin-bottom:110px"><p class="lead" style="text-shadow:0 2px 16px rgba(30,6,10,.8)">A Mio não fecha nem na virada.<br>Feliz 2027! 🥂</p></div>${rodape()}</div>`,
+      `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("virada")});background-position:50% 70%"></div>
+        <div class="z"><p class="eyebrow" style="color:#e2c48f">31 de dezembro</p>
+        <h1 class="mt1" style="font-size:86px">Faltou refri<br>pra virada? <em>Desce ali.</em></h1>
+        <p class="lead mt1" style="font-size:34px;text-shadow:0 2px 16px rgba(30,6,10,.9)">A Mio não fecha nem na virada. Feliz 2027! 🥂</p></div>
+        ${rodape()}</div>`,
     ],
     legenda: `Faltou refri, faltou cerveja, faltou aquela Coca gelada pra brindar? 🥂
 
