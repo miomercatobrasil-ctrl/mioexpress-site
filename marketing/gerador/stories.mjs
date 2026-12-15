@@ -60,6 +60,7 @@ const STORIES = [
   // dezembro de 2026
   { id: "dez-10-calor", real: "life:sorvete-3", pos: "50% 55%", eyebrow: "O verão chegou", titulo: "Picolé gelado<br>no térreo.", rodape: "Los Los 24h na sua Mio. 🍦" },
   { id: "dez-15-sindicos", real: "loja3-totem", pos: "50% 40%", eyebrow: "Reels novo", titulo: "Síndicos contam<br>como é ter a Mio.", rodape: "Assiste lá no nosso perfil. 🎬" },
+  { id: "dez-16-reels", real: "life:reels-institucional", pos: "50% 50%", eyebrow: "Reels novo", titulo: "A Mio em<br>30 segundos.", rodape: "Síndico, quer uma no seu condomínio?<br>Assiste lá no perfil. 🎬" },
   { id: "dez-17-natal", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Natal na Mio · 18 a 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
   { id: "dez-23-natal-fim", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Últimos dias · até 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
   { id: "dez-22-nao-fecha", real: "loja4-morador", pos: "50% 40%", eyebrow: "Natal e Ano Novo", titulo: "A Mio<br>não fecha.", rodape: "Aberta 24h, abastecida<br>pras festas. 🎄" },
