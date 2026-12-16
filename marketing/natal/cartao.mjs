@@ -1,7 +1,7 @@
 // Cartão de Natal para os síndicos (vai na sacola bordô com a cesta). 10×15 cm a 300 dpi.
-// Uso: node marketing/natal/cartao.mjs → marketing/natal/cartao-sindico.png (frente) e cartao-sindico-verso.png
+// Uso: node marketing/natal/cartao.mjs → marketing/natal/cartao-sindico.png (frente) e cartao-sindico-verso.png, mais cartao-sindico-grafica.pdf (2 páginas com sangria)
 import { createRequire } from "module";
-import { writeFileSync } from "fs";
+import { writeFileSync, unlinkSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
@@ -49,4 +49,18 @@ for (const [n, html] of [["cartao-sindico", frente], ["cartao-sindico-verso", ve
   await page.waitForTimeout(150);
   await page.screenshot({ path: join(HERE, `${n}.png`) });
 }
+// PDF para a gráfica: 10×15 cm + 3 mm de sangria em cada lado (10,6×15,6 cm), 2 páginas (frente e verso), texto vetorial.
+const B = 35; // 3 mm a 300 dpi
+const FUNDO = { "cartao-sindico": "radial-gradient(ellipse 90% 60% at 50% 38%,#8a2433 0%,#7a1f2b 45%,#3b0d14 100%)", "cartao-sindico-verso": "#f7f1e8" };
+const paginas = [["cartao-sindico", frente], ["cartao-sindico-verso", verso]].map(([n, html]) =>
+  `<div class="pg" style="background:${FUNDO[n]}"><div style="position:absolute;left:${B}px;top:${B}px">${html}</div></div>`).join("");
+const tmp = join(HERE, ".c.html");
+writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><style>${CSS}
+@page{size:106mm 156mm;margin:0}html,body{width:auto;height:auto;overflow:visible}body{zoom:${96 / 300}}
+.pg{position:relative;width:${W + 2 * B}px;height:${H + 2 * B}px;overflow:hidden;break-after:page}.pg .c{background:none!important}</style><body>${paginas}</body>`);
+await page.goto("file://" + tmp);
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(300);
+await page.pdf({ path: join(HERE, "cartao-sindico-grafica.pdf"), width: "106mm", height: "156mm", printBackground: true, preferCSSPageSize: true });
+unlinkSync(tmp);
 await browser.close();
