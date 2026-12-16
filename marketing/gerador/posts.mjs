@@ -565,7 +565,7 @@ Qual é o seu sabor? 👇
     id: "18-natal-cupom",
     // cupom de Natal (precisa existir no totem: 5%, 24/12 00h a 25/12 23h59)
     slides: () => [
-      `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("natal-produtos")});background-position:50% 70%"></div>
+      `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("natal-bauducco")});background-position:50% 100%"></div>
         <div class="z"><p class="eyebrow" style="color:#e2c48f">Natal na Mio</p>
         <h1 class="mt1" style="font-size:86px">Até os produtos<br><em>entraram no clima.</em></h1>
         <p class="lead mt1" style="font-size:34px;text-shadow:0 2px 16px rgba(30,6,10,.9)">Cupom <b style="color:#e2c48f">MIONATAL5</b> no totem: 5% em panetones,<br>chocotones e bebidas, dias 24 e 25/12.</p></div>
