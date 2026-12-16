@@ -1,5 +1,5 @@
 # 4 cartões por folha A4 (95% de 10×15 = 9,5×14,25 cm), página 1 = frentes, página 2 = versos, com marcas de corte.
-# Uso: python3 marketing/natal/a4.py → marketing/natal/cartao-sindico-a4.pdf
+# Uso: python3 marketing/natal/a4.py → marketing/natal/cartao-sindico-a4.pdf (+ -frentes.pdf e -versos.pdf, 6 folhas cada)
 from PIL import Image, ImageDraw
 from pathlib import Path
 D = Path(__file__).parent
@@ -19,3 +19,7 @@ def pagina(png):
     return pg
 a, b = pagina("cartao-sindico.png"), pagina("cartao-sindico-verso.png")
 a.save(D / "cartao-sindico-a4.pdf", save_all=True, append_images=[b], resolution=300)
+# 21 síndicos: 6 folhas de cada (24 cartões, 3 de reserva). Frentes no papel de foto, versos em outro papel, depois cola.
+N = 6
+a.save(D / "cartao-sindico-a4-frentes.pdf", save_all=True, append_images=[a] * (N - 1), resolution=300)
+b.save(D / "cartao-sindico-a4-versos.pdf", save_all=True, append_images=[b] * (N - 1), resolution=300)
