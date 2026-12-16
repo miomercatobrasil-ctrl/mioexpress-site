@@ -21,5 +21,7 @@ a, b = pagina("cartao-sindico.png"), pagina("cartao-sindico-verso.png")
 a.save(D / "cartao-sindico-a4.pdf", save_all=True, append_images=[b], resolution=300)
 # 21 síndicos: 6 folhas de cada (24 cartões, 3 de reserva). Frentes no papel de foto, versos em outro papel, depois cola.
 N = 6
-a.save(D / "cartao-sindico-a4-frentes.pdf", save_all=True, append_images=[a] * (N - 1), resolution=300)
-b.save(D / "cartao-sindico-a4-versos.pdf", save_all=True, append_images=[b] * (N - 1), resolution=300)
+import subprocess, tempfile
+for nome, pg in (("frentes", a), ("versos", b)):
+    t = Path(tempfile.mkdtemp()) / "p.pdf"; pg.save(t, resolution=300)
+    subprocess.run(["pdfunite", *[str(t)] * N, str(D / f"cartao-sindico-a4-{nome}.pdf")], check=True)
