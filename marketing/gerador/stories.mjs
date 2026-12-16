@@ -61,10 +61,11 @@ const STORIES = [
   { id: "dez-10-calor", real: "life:sorvete-3", pos: "50% 55%", eyebrow: "O verão chegou", titulo: "Picolé gelado<br>no térreo.", rodape: "Los Los 24h na sua Mio. 🍦" },
   { id: "dez-15-sindicos", real: "loja3-totem", pos: "50% 40%", eyebrow: "Reels novo", titulo: "Síndicos contam<br>como é ter a Mio.", rodape: "Assiste lá no nosso perfil. 🎬" },
   { id: "dez-16-reels", real: "life:reels-institucional", pos: "50% 50%", eyebrow: "Reels novo", titulo: "A Mio em<br>30 segundos.", rodape: "Síndico, quer uma no seu condomínio?<br>Assiste lá no perfil. 🎬" },
-  { id: "dez-17-natal", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Natal na Mio · 18 a 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
-  { id: "dez-23-natal-fim", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Últimos dias · até 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
+  { id: "dez-17-natal", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Natal na Mio · 24 e 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
+  { id: "dez-23-natal-fim", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Começa amanhã · 24 e 25/12", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
   { id: "dez-22-nao-fecha", real: "loja4-morador", pos: "50% 40%", eyebrow: "Natal e Ano Novo", titulo: "A Mio<br>não fecha.", rodape: "Aberta 24h, abastecida<br>pras festas. 🎄" },
   { id: "dez-24-natal", real: "life:natal-casal", pos: "55% 50%", eyebrow: "24 de dezembro", titulo: "Feliz Natal!", rodape: "" },
+  { id: "dez-25-natal-ultimo", real: "life:natal-produtos", pos: "50% 60%", eyebrow: "Último dia · só hoje", titulo: "5% com o cupom<br>MIONATAL5", rodape: "" },
   { id: "dez-29-2026", real: "loja3-frente-b", pos: "50% 50%", eyebrow: "Retrospectiva", titulo: "Nosso 2026<br>em números.", rodape: "21 condomínios e +5.000 moradores.<br>Obrigado! Post novo no perfil. 💛" },
   { id: "dez-31-virada", real: "life:virada", pos: "50% 60%", eyebrow: "A Mio não fecha nem na virada", titulo: "Faltou refri<br>pra virada?", rodape: "" },
 ];
