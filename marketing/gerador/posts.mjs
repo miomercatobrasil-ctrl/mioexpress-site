@@ -568,19 +568,18 @@ Qual é o seu sabor? 👇
       `<div class="s" style="color:#fffdf9;background:#3b0d14"><div class="ft life" style="background-image:url(${LIFE("natal-bauducco")});background-position:50% 100%"></div>
         <div class="z"><p class="eyebrow" style="color:#e2c48f">Natal na Mio</p>
         <h1 class="mt1" style="font-size:86px">Até os produtos<br><em>entraram no clima.</em></h1>
-        <p class="lead mt1" style="font-size:34px;text-shadow:0 2px 16px rgba(30,6,10,.9)">Cupom <b style="color:#e2c48f">MIONATAL5</b> no totem: 5% em panetones,<br>chocotones e bebidas, dias 24 e 25/12.</p></div>
+        <p class="lead mt1" style="font-size:34px;text-shadow:0 2px 16px rgba(30,6,10,.9)">Cupom <b style="color:#e2c48f">MIONATAL5</b> no totem: 5% em panetones<br>e chocotones, dias 24 e 25/12.</p></div>
         ${rodape()}</div>`,
     ],
     legenda: `🎄 NATAL NA MIO 🎄
 
-Anota aí: na véspera e no dia de Natal (24 e 25/12, o dia todo), é 5% de desconto em panetones, chocotones e bebidas com o cupom MIONATAL5 no totem.
+Anota aí: na véspera e no dia de Natal (24 e 25/12, o dia todo), é 5% de desconto em panetones e chocotones com o cupom MIONATAL5 no totem.
 
 Ceia, amigo secreto, visita de última hora… a Mio fica aberta 24h, inclusive no Natal. É só descer.
 
 Marca aqui quem sempre esquece o panetone 👇
 
-#natal #panetone #mioexpress #condominio #saojosedoscampos #jacarei
-Beba com moderação. Venda proibida para menores de 18 anos.`,
+#natal #panetone #mioexpress #condominio #saojosedoscampos #jacarei`,
   },
   {
     id: "19-nao-fecha",
