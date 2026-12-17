@@ -25,3 +25,10 @@ import subprocess, tempfile
 for nome, pg in (("frentes", a), ("versos", b)):
     t = Path(tempfile.mkdtemp()) / "p.pdf"; pg.save(t, resolution=300)
     subprocess.run(["pdfunite", *[str(t)] * N, str(D / f"cartao-sindico-a4-{nome}.pdf")], check=True)
+
+# Frente e verso automático (virar pela borda longa): F, V, F, V... = 6 folhas, 12 páginas.
+# A grade é centralizada e os 4 cartões são iguais, então o verso cai certinho atrás da frente.
+for nome, verso in (("duplex", b), ("duplex-verso-branco", pagina("cartao-sindico-verso-branco.png"))):
+    tf = Path(tempfile.mkdtemp()); fa, fb = tf / "f.pdf", tf / "v.pdf"
+    a.save(fa, resolution=300); verso.save(fb, resolution=300)
+    subprocess.run(["pdfunite", *[str(fa), str(fb)] * N, str(D / f"cartao-sindico-a4-{nome}.pdf")], check=True)

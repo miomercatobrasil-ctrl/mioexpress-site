@@ -41,7 +41,8 @@ const verso = `<div class="c" style="background:#f7f1e8;color:#2b1d1a;padding:17
 </div>`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H } });
-for (const [n, html] of [["cartao-sindico", frente], ["cartao-sindico-verso", verso]]) {
+// verso-branco: mesmo verso sem o fundo bege, para imprimir no lado fosco do papel fotográfico (gasta menos tinta)
+for (const [n, html] of [["cartao-sindico", frente], ["cartao-sindico-verso", verso], ["cartao-sindico-verso-branco", verso.replace("background:#f7f1e8", "background:#fff")]]) {
   const tmp = join(HERE, ".c.html");
   writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><style>${CSS}</style><body>${html}</body>`);
   await page.goto("file://" + tmp);
