@@ -10,10 +10,11 @@ import trimesh
 from manifold3d import CrossSection, Manifold
 
 D = Path(__file__).parent
-args = [float(a) for a in sys.argv[1:]]
+args = [float(a) for a in sys.argv[1:4]]
 L = args[0] if len(args) > 0 else 190.0   # comprimento do ressalto (medido: 19 cm)
 H = args[1] if len(args) > 1 else 57.0    # altura do ressalto (medido: 5,7 cm)
-PROF = args[2] if len(args) > 2 else 35.0 # vão interno: quanto o ressalto + botão saem da geladeira, + folga (A CONFIRMAR)
+PROF = args[2] if len(args) > 2 else 35.0
+MODO = sys.argv[4] if len(sys.argv) > 4 else "parafuso"  # parafuso | vhb (sem orelhas) | gabarito (só a borda, para testar o encaixe) # vão interno: quanto o ressalto + botão saem da geladeira, + folga (A CONFIRMAR)
 FOLGA = 2.0      # folga em volta do ressalto, de cada lado
 PAREDE = 2.6     # espessura da parede
 TOPO = 3.0       # espessura da frente
@@ -49,7 +50,11 @@ for x, y in pos:
                                  CrossSection.square((ORELHA + 2, 1)).translate((x - ORELHA / 2 - 1, (hf / 2 - 3) * (1 if y > 0 else -1)))]).extrude(ABA_ESP)
     orelhas = o if orelhas is None else orelhas + o
 peca = caixa + aba + orelhas
-for x, y in pos:
+if MODO == "vhb":
+    peca = caixa + aba
+if MODO == "gabarito":
+    peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
+for x, y in (pos if MODO == "parafuso" else []):
     furo = Manifold.cylinder(ABA_ESP + 2, FURO / 2, FURO / 2, 48).translate((x, y, -1))
     escareado = Manifold.cylinder(2.0, FURO / 2, CAB / 2, 48).translate((x, y, ABA_ESP - 2.0 + 0.01))
     peca = peca - furo - escareado
@@ -59,7 +64,8 @@ tm = trimesh.Trimesh(vertices=m.vert_properties[:, :3], faces=m.tri_verts)
 # imprime de frente para baixo (sem suporte): vira a peça
 tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
 tm.apply_translation(-tm.bounds[0])
-tm.export(D / "tampa-termostato.stl")
+nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe"}[MODO]
+tm.export(D / f"{nome}.stl")
 ext = tm.extents
 print(f"STL ok: {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, volume {tm.volume/1000:.1f} cm3, estanque={tm.is_watertight}")
 
@@ -79,4 +85,4 @@ for i, (el, az, tit) in enumerate([(25, -60, "Frente (lado que fica à vista)"),
     ax.add_collection3d(Poly3DCollection(tri, facecolors=[cor * (0.45 + 0.55 * l) for l in luz], linewidths=0))
     ax.set_xlim(-130, 130); ax.set_ylim(-130, 130); ax.set_zlim(-90, 130)
     ax.view_init(el, az); ax.set_axis_off(); ax.set_title(tit)
-plt.tight_layout(); plt.savefig(D / "preview.png")
+plt.tight_layout(); plt.savefig(D / f"preview-{nome}.png")
