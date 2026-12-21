@@ -93,6 +93,12 @@ if MODO == "botao":
             a = CrossSection([c[::-1] for c in cs])
         logo = logo + a
     peca = peca + logo.extrude(RELEVO + 0.1).translate((0, 0, z0 - 0.1))
+    # a lataria é inclinada: o ressalto sai 4,4 cm em cima e só 3 cm embaixo (Diogo, 21/12).
+    # Corta a boca da tampa na mesma inclinação para ela encostar na lataria em cima e embaixo.
+    VESTE_BAIXO = 30.0
+    k = (VESTE - VESTE_BAIXO) / he
+    nrm = np.array([0.0, k, 1.0]); nrm /= np.linalg.norm(nrm)
+    peca = peca.trim_by_plane(tuple(nrm), float(k * he / 2 / np.linalg.norm([0, k, 1])))
 if MODO == "gabarito":
     peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
 for x, y in (pos if MODO == "parafuso" else []):
@@ -105,6 +111,8 @@ tm = trimesh.Trimesh(vertices=m.vert_properties[:, :3], faces=m.tri_verts)
 # imprime de frente para baixo (sem suporte): vira a peça. A "botao" imprime de boca para baixo (logo e cúpula para cima).
 if MODO != "botao":
     tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
+else:  # deita a boca inclinada na mesa
+    tm.apply_transform(trimesh.geometry.align_vectors(nrm, [0, 0, 1]))
 tm.apply_translation(-tm.bounds[0])
 nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe", "rasa": "tampa-termostato-rasa", "botao": "tampa-termostato-botao"}[MODO]
 tm.export(D / f"{nome}.stl")
