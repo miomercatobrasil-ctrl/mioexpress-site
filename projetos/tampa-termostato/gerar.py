@@ -93,9 +93,9 @@ if MODO == "botao":
             a = CrossSection([c[::-1] for c in cs])
         logo = logo + a
     peca = peca + logo.extrude(RELEVO + 0.1).translate((0, 0, z0 - 0.1))
-    # a lataria é inclinada: o ressalto sai 4,4 cm em cima e só 3 cm embaixo (Diogo, 21/12).
-    # Corta a boca da tampa na mesma inclinação para ela encostar na lataria em cima e embaixo.
-    VESTE_BAIXO = 30.0
+    # a lataria é inclinada e embaixo o ressalto sai menos (profundidade de baixo ainda não medida).
+    # Em cima a parede vai até a lataria (4,4 cm); embaixo só veste 1,2 cm, para nunca bater. Boca cortada em diagonal.
+    VESTE_BAIXO = 12.0
     k = (VESTE - VESTE_BAIXO) / he
     nrm = np.array([0.0, k, 1.0]); nrm /= np.linalg.norm(nrm)
     peca = peca.trim_by_plane(tuple(nrm), float(k * he / 2 / np.linalg.norm([0, k, 1])))
