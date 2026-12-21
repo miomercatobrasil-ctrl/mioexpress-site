@@ -14,8 +14,10 @@ args = [float(a) for a in sys.argv[1:4]]
 L = args[0] if len(args) > 0 else 190.0   # comprimento do ressalto (medido: 19 cm)
 H = args[1] if len(args) > 1 else 57.0    # altura do ressalto (medido: 5,7 cm)
 PROF = args[2] if len(args) > 2 else 57.0 # vão interno: ressalto sai 4,4 cm e a ponta do botão 5,1 cm da lataria (foto do Diogo, 21/12) + folga
-MODO = sys.argv[4] if len(sys.argv) > 4 else "parafuso"  # parafuso | vhb (sem orelhas) | gabarito (só a borda, para testar o encaixe) # vão interno: quanto o ressalto + botão saem da geladeira, + folga (A CONFIRMAR)
-FOLGA = 2.0      # folga em volta do ressalto, de cada lado
+MODO = sys.argv[4] if len(sys.argv) > 4 else "parafuso"  # parafuso | vhb (sem orelhas) | gabarito (só a borda) | rasa (capa curta que veste só a frente do ressalto)
+if MODO == "rasa" and len(args) < 3:
+    PROF = 33.0  # 20 mm vestindo o ressalto + 13 mm acima dele (o botão passa 7 mm do ressalto) # vão interno: quanto o ressalto + botão saem da geladeira, + folga (A CONFIRMAR)
+FOLGA = 1.0 if MODO == "rasa" else 2.0  # folga em volta do ressalto, de cada lado
 PAREDE = 2.6     # espessura da parede
 TOPO = 3.0       # espessura da frente
 ABA = 5.0        # aba de apoio em volta (área para fita VHB)
@@ -52,6 +54,8 @@ for x, y in pos:
 peca = caixa + aba + orelhas
 if MODO == "vhb":
     peca = caixa + aba
+if MODO == "rasa":
+    peca = caixa
 if MODO == "gabarito":
     peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
 for x, y in (pos if MODO == "parafuso" else []):
@@ -64,7 +68,7 @@ tm = trimesh.Trimesh(vertices=m.vert_properties[:, :3], faces=m.tri_verts)
 # imprime de frente para baixo (sem suporte): vira a peça
 tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
 tm.apply_translation(-tm.bounds[0])
-nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe"}[MODO]
+nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe", "rasa": "tampa-termostato-rasa"}[MODO]
 tm.export(D / f"{nome}.stl")
 ext = tm.extents
 print(f"STL ok: {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, volume {tm.volume/1000:.1f} cm3, estanque={tm.is_watertight}")
