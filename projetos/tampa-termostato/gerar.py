@@ -14,10 +14,10 @@ args = [float(a) for a in sys.argv[1:4]]
 L = args[0] if len(args) > 0 else 190.0   # comprimento do ressalto (medido: 19 cm)
 H = args[1] if len(args) > 1 else 57.0    # altura do ressalto (medido: 5,7 cm)
 PROF = args[2] if len(args) > 2 else 57.0 # vão interno: ressalto sai 4,4 cm e a ponta do botão 5,1 cm da lataria (foto do Diogo, 21/12) + folga
-MODO = sys.argv[4] if len(sys.argv) > 4 else "parafuso"  # parafuso | vhb (sem orelhas) | gabarito (só a borda) | rasa (capa curta que veste só a frente do ressalto)
+MODO = sys.argv[4] if len(sys.argv) > 4 else "parafuso"  # parafuso | vhb (sem orelhas) | gabarito (só a borda) | rasa (capa curta que veste só a frente do ressalto) | botao (rente ao ressalto, com cúpula só no botão)
 if MODO == "rasa" and len(args) < 3:
     PROF = 33.0  # 20 mm vestindo o ressalto + 13 mm acima dele (o botão passa 7 mm do ressalto) # vão interno: quanto o ressalto + botão saem da geladeira, + folga (A CONFIRMAR)
-FOLGA = 1.0 if MODO == "rasa" else 2.0  # folga em volta do ressalto, de cada lado
+FOLGA = 1.0 if MODO in ("rasa", "botao") else 2.0  # folga em volta do ressalto, de cada lado
 PAREDE = 2.6     # espessura da parede
 TOPO = 3.0       # espessura da frente
 ABA = 5.0        # aba de apoio em volta (área para fita VHB)
@@ -56,6 +56,43 @@ if MODO == "vhb":
     peca = caixa + aba
 if MODO == "rasa":
     peca = caixa
+if MODO == "botao":
+    # veste o ressalto inteiro até encostar na lataria (mais firme), rente na frente, com uma cúpula só em cima do botão
+    # e o logo da Mio em relevo do lado direito.
+    # Ressalto sai 4,4 cm da lataria. Botão: 3 cm de diâmetro, passa 0,7 cm da frente do ressalto,
+    # centro ~0,4 cm à esquerda do meio (fotos do Diogo, 18 e 21/12).
+    VESTE, VAO, BX, BD, BH = 44.0, 2.0, -4.0, 42.0, 10.0   # parede que veste, vão sobre o ressalto, posição/diâmetro/altura do vão do botão
+    plano = cap(ce, he).extrude(VESTE + VAO + TOPO) - cap(ci, hi).extrude(VESTE + VAO)
+    z0 = VESTE + VAO + TOPO
+    r_ext = BD / 2 + PAREDE
+    cup_ext = Manifold.batch_hull([Manifold.cylinder(0.1, r_ext + 3, r_ext + 3, 96).translate((BX, 0, z0 - 0.1)),
+                                    Manifold.cylinder(0.1, r_ext, r_ext, 96).translate((BX, 0, VESTE + BH + TOPO - 0.1))])
+    cup_int = Manifold.cylinder(BH + 0.01, BD / 2, BD / 2, 96).translate((BX, 0, VESTE))
+    peca = (plano + cup_ext) - cup_int
+    # logo (carrinho + "mio express", sem o "mini mercado", que fica fino demais para imprimir) em relevo de 0,8 mm
+    from svgpathtools import svg2paths
+    LOGO_W, LOGO_X, RELEVO = 62.0, 58.0, 0.8   # entre a cúpula (vai até x≈23) e a ponta arredondada
+    polis, grupos = [], []
+    for pth in svg2paths(str(D.parents[1] / "public/brand/logo.svg"))[0]:
+        x0, x1, y0, y1 = pth.bbox()
+        if x0 > 160 and y0 > 100:
+            continue  # "mini mercado"
+        g = []
+        for sub in pth.continuous_subpaths():
+            n = max(24, int(sub.length() * 3))
+            g.append([sub.point(t) for t in np.linspace(0, 1, n, endpoint=False)])
+        grupos.append(g); polis += g
+    allp = np.concatenate([np.array(q) for q in polis])
+    esc = LOGO_W / (allp.real.max() - allp.real.min())
+    cx, cy = (allp.real.max() + allp.real.min()) / 2, (allp.imag.max() + allp.imag.min()) / 2
+    logo = CrossSection()
+    for g in grupos:  # cada letra com seus furos; acerta o sentido do contorno (regra "positiva" do manifold)
+        cs = [[((z.real - cx) * esc + LOGO_X, -(z.imag - cy) * esc) for z in q] for q in g]
+        a = CrossSection(cs)
+        if a.area() < 1e-6:
+            a = CrossSection([c[::-1] for c in cs])
+        logo = logo + a
+    peca = peca + logo.extrude(RELEVO + 0.1).translate((0, 0, z0 - 0.1))
 if MODO == "gabarito":
     peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
 for x, y in (pos if MODO == "parafuso" else []):
@@ -65,10 +102,11 @@ for x, y in (pos if MODO == "parafuso" else []):
 
 m = peca.to_mesh()
 tm = trimesh.Trimesh(vertices=m.vert_properties[:, :3], faces=m.tri_verts)
-# imprime de frente para baixo (sem suporte): vira a peça
-tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
+# imprime de frente para baixo (sem suporte): vira a peça. A "botao" imprime de boca para baixo (logo e cúpula para cima).
+if MODO != "botao":
+    tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
 tm.apply_translation(-tm.bounds[0])
-nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe", "rasa": "tampa-termostato-rasa"}[MODO]
+nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe", "rasa": "tampa-termostato-rasa", "botao": "tampa-termostato-botao"}[MODO]
 tm.export(D / f"{nome}.stl")
 ext = tm.extents
 print(f"STL ok: {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, volume {tm.volume/1000:.1f} cm3, estanque={tm.is_watertight}")
