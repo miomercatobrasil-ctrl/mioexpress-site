@@ -59,9 +59,9 @@ if MODO == "rasa":
 if MODO == "botao":
     # veste o ressalto inteiro até encostar na lataria (mais firme), rente na frente, com uma cúpula só em cima do botão
     # e o logo da Mio em relevo do lado direito.
-    # Ressalto sai 4,4 cm da lataria. Botão: 3 cm de diâmetro, passa 0,7 cm da frente do ressalto,
+    # Ressalto sai 4,4 cm da lataria. Botão: 3 cm de diâmetro, sai 1,9 cm da frente do ressalto (Diogo, 23/12; vão de 2,1 cm),
     # centro ~0,4 cm à esquerda do meio (fotos do Diogo, 18 e 21/12).
-    VESTE, VAO, BX, BD, BH = 44.0, 2.0, -4.0, 42.0, 10.0   # parede que veste, vão sobre o ressalto, posição/diâmetro/altura do vão do botão
+    VESTE, VAO, BX, BD, BH = 44.0, 2.0, -4.0, 42.0, 21.0   # parede que veste, vão sobre o ressalto, posição/diâmetro/altura do vão do botão
     plano = cap(ce, he).extrude(VESTE + VAO + TOPO) - cap(ci, hi).extrude(VESTE + VAO)
     z0 = VESTE + VAO + TOPO
     r_ext = BD / 2 + PAREDE
