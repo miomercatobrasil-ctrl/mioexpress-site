@@ -99,6 +99,16 @@ if MODO == "botao":
     k = (VESTE - VESTE_BAIXO) / he
     nrm = np.array([0.0, k, 1.0]); nrm /= np.linalg.norm(nrm)
     peca = peca.trim_by_plane(tuple(nrm), float(k * he / 2 / np.linalg.norm([0, k, 1])))
+    # aba (gancho) que entra no vão logo abaixo do ressalto, bem embaixo do botão. Medidas do vão estimadas
+    # pelas fotos (abertura >= 5 mm): aba de 1,8 mm + dente de 2,2 mm. Se não entrar, corta a aba com alicate.
+    ABA_L, ABA_ESP, ABA_ENTRA, DENTE = 25.0, 1.8, 8.0, 2.2
+    z_boca = k * he  # altura da boca embaixo (onde a tampa encosta na lataria)
+    y0 = -he / 2
+    aba = Manifold.cube((ABA_L, ABA_ESP, ABA_ENTRA + 4)).translate((BX - ABA_L / 2, y0, z_boca - ABA_ENTRA))
+    zt = z_boca - ABA_ENTRA  # ponta da aba
+    dente = Manifold.batch_hull([Manifold.cube((ABA_L, 0.01, 0.5)).translate((BX - ABA_L / 2, y0 + ABA_ESP - 0.01, zt)),
+                                 Manifold.cube((ABA_L, DENTE, 1.0)).translate((BX - ABA_L / 2, y0 + ABA_ESP - 0.01, zt + 3.5))])
+    peca = peca + aba + dente  # rampa na ponta, trava atrás da borda do vão
 if MODO == "gabarito":
     peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
 for x, y in (pos if MODO == "parafuso" else []):
@@ -111,8 +121,8 @@ tm = trimesh.Trimesh(vertices=m.vert_properties[:, :3], faces=m.tri_verts)
 # imprime de frente para baixo (sem suporte): vira a peça. A "botao" imprime de boca para baixo (logo e cúpula para cima).
 if MODO != "botao":
     tm.apply_transform(trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0]))
-else:  # deita a boca inclinada na mesa
-    tm.apply_transform(trimesh.geometry.align_vectors(nrm, [0, 0, 1]))
+else:  # deita de lado, na parede de baixo (a aba fica apoiada na mesa)
+    tm.apply_transform(trimesh.geometry.align_vectors([0, -1, 0], [0, 0, -1]))
 tm.apply_translation(-tm.bounds[0])
 nome = {"parafuso": "tampa-termostato", "vhb": "tampa-termostato-vhb", "gabarito": "gabarito-encaixe", "rasa": "tampa-termostato-rasa", "botao": "tampa-termostato-botao"}[MODO]
 tm.export(D / f"{nome}.stl")
