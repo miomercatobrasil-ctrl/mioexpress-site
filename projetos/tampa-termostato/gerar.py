@@ -99,16 +99,18 @@ if MODO == "botao":
     k = (VESTE - VESTE_BAIXO) / he
     nrm = np.array([0.0, k, 1.0]); nrm /= np.linalg.norm(nrm)
     peca = peca.trim_by_plane(tuple(nrm), float(k * he / 2 / np.linalg.norm([0, k, 1])))
-    # aba (gancho) que entra no vão logo abaixo do ressalto, bem embaixo do botão. Medidas do vão estimadas
-    # pelas fotos (abertura >= 5 mm): aba de 1,8 mm + dente de 2,2 mm. Se não entrar, corta a aba com alicate.
+    # 2 abas (ganchos) que entram no vão logo abaixo do ressalto. Pela foto de frente do Diogo (escala: 19 cm):
+    # o vão tem ~8-9 mm de abertura e uma divisória de ~2,5 cm bem embaixo do botão, por isso uma aba de cada lado.
+    # Aba de 1,8 mm + dente de 2,2 mm (rampa na ponta). Se alguma não entrar, corta com alicate.
     ABA_L, ABA_ESP, ABA_ENTRA, DENTE = 25.0, 1.8, 8.0, 2.2
     z_boca = k * he  # altura da boca embaixo (onde a tampa encosta na lataria)
     y0 = -he / 2
-    aba = Manifold.cube((ABA_L, ABA_ESP, ABA_ENTRA + 4)).translate((BX - ABA_L / 2, y0, z_boca - ABA_ENTRA))
     zt = z_boca - ABA_ENTRA  # ponta da aba
-    dente = Manifold.batch_hull([Manifold.cube((ABA_L, 0.01, 0.5)).translate((BX - ABA_L / 2, y0 + ABA_ESP - 0.01, zt)),
-                                 Manifold.cube((ABA_L, DENTE, 1.0)).translate((BX - ABA_L / 2, y0 + ABA_ESP - 0.01, zt + 3.5))])
-    peca = peca + aba + dente  # rampa na ponta, trava atrás da borda do vão
+    for cx in (BX - 45.0, BX + 40.0):
+        aba = Manifold.cube((ABA_L, ABA_ESP, ABA_ENTRA + 4)).translate((cx - ABA_L / 2, y0, zt))
+        dente = Manifold.batch_hull([Manifold.cube((ABA_L, 0.01, 0.5)).translate((cx - ABA_L / 2, y0 + ABA_ESP - 0.01, zt)),
+                                     Manifold.cube((ABA_L, DENTE, 1.0)).translate((cx - ABA_L / 2, y0 + ABA_ESP - 0.01, zt + 3.5))])
+        peca = peca + aba + dente  # trava atrás da borda do vão
 if MODO == "gabarito":
     peca = (cap(ce, he).extrude(6) - cap(ci, hi).extrude(6)) + aba
 for x, y in (pos if MODO == "parafuso" else []):
